@@ -1,0 +1,475 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 0: Default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Connection check document (read-only single doc)
+    match /test/connection {
+      allow get: if true;
+      allow list, write: if false;
+    }
+
+    // Global hardened helpers
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(uid) {
+      return isVerifiedUser() && request.auth.uid == uid;
+    }
+
+    function isSuperAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'aquinanil79@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function hasStaffAssignment() {
+      return isVerifiedUser() && exists(/databases/$(database)/documents/staffRoleAssignments/$(request.auth.uid));
+    }
+
+    function getStaffPermissions() {
+      return get(/databases/$(database)/documents/staffRoleAssignments/$(request.auth.uid)).data.permissions;
+    }
+
+    function isAdmin() {
+      return isSuperAdmin() || hasStaffAssignment();
+    }
+
+    function hasPerm(perm) {
+      return isSuperAdmin() || (hasStaffAssignment() && perm in getStaffPermissions());
+    }
+
+    // Validation Blueprints
+    function isValidWebsiteSettings(data) {
+      return data.keys().hasAll([
+          'siteName', 'heroHeadline', 'heroDescription', 'javaIp', 'bedrockIp',
+          'bedrockPort', 'javaSupported', 'bedrockSupported', 'maintenanceMode',
+          'registrationEnabled', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'siteName', 'logoUrl', 'faviconUrl', 'primaryColor', 'accentColor',
+          'backgroundColor', 'secondaryColor', 'cardColor', 'heroHeadline',
+          'heroDescription', 'heroImageUrl', 'javaIp', 'bedrockIp', 'bedrockPort',
+          'javaSupported', 'bedrockSupported', 'supportedVersions', 'serverRegion',
+          'serverUptime', 'serverDescription', 'maintenanceMode', 'registrationEnabled',
+          'discordInviteUrl', 'discordGuildId', 'customCss', 'seoTitle',
+          'seoDescription', 'timezone', 'footerText', 'navLinks', 'sections',
+          'socialLinks', 'integrations', 'leaderboardConfig', 'rulesContent',
+          'faqItems', 'updatedAt'
+        ])
+        && data.siteName is string && data.siteName.size() >= 1 && data.siteName.size() <= 64
+        && data.heroHeadline is string && data.heroHeadline.size() >= 1 && data.heroHeadline.size() <= 160
+        && data.heroDescription is string && data.heroDescription.size() <= 600
+        && data.javaIp is string && data.javaIp.size() >= 1 && data.javaIp.size() <= 120
+        && data.bedrockIp is string && data.bedrockIp.size() <= 120
+        && data.bedrockPort is int && data.bedrockPort >= 1 && data.bedrockPort <= 65535
+        && data.javaSupported is bool
+        && data.bedrockSupported is bool
+        && data.maintenanceMode is bool
+        && data.registrationEnabled is bool
+        && (!('customCss' in data) || (data.customCss is string && data.customCss.size() <= 12000))
+        && (!('navLinks' in data) || (data.navLinks is list && data.navLinks.size() <= 12))
+        && (!('sections' in data) || (data.sections is list && data.sections.size() <= 16))
+        && (!('faqItems' in data) || (data.faqItems is list && data.faqItems.size() <= 25))
+        && data.updatedAt == request.time;
+    }
+
+    function isValidGameMode(data) {
+      return data.keys().hasAll(['slug', 'name', 'tagline', 'description', 'status', 'displayOrder', 'featured', 'hidden', 'updatedAt'])
+        && data.keys().hasOnly(['slug', 'name', 'tagline', 'description', 'bannerUrl', 'status', 'serverAddress', 'featured', 'hidden', 'displayOrder', 'playerCount', 'features', 'rules', 'gallery', 'updatedAt'])
+        && data.slug is string && data.slug.size() >= 1 && data.slug.size() <= 64 && data.slug.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 80
+        && data.tagline is string && data.tagline.size() <= 180
+        && data.description is string && data.description.size() <= 3000
+        && data.status in ['Online', 'Offline', 'Maintenance']
+        && data.displayOrder is int && data.displayOrder >= 0 && data.displayOrder <= 1000
+        && data.featured is bool
+        && data.hidden is bool
+        && (!('bannerUrl' in data) || (data.bannerUrl is string && data.bannerUrl.size() <= 500))
+        && (!('serverAddress' in data) || (data.serverAddress is string && data.serverAddress.size() <= 140))
+        && (!('playerCount' in data) || data.playerCount == null || (data.playerCount is int && data.playerCount >= 0))
+        && (!('features' in data) || (data.features is list && data.features.size() <= 20))
+        && (!('rules' in data) || (data.rules is list && data.rules.size() <= 20))
+        && (!('gallery' in data) || (data.gallery is list && data.gallery.size() <= 12))
+        && data.updatedAt == request.time;
+    }
+
+    function isValidAnnouncement(data) {
+      return data.keys().hasAll(['title', 'category', 'summary', 'content', 'pinned', 'published', 'authorName', 'publishedAt', 'updatedAt'])
+        && data.keys().hasOnly(['title', 'category', 'summary', 'content', 'thumbnailUrl', 'pinned', 'published', 'scheduledFor', 'authorName', 'publishedAt', 'updatedAt'])
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 160
+        && data.category in ['Update', 'Maintenance', 'Event', 'Feature', 'Important']
+        && data.summary is string && data.summary.size() <= 400
+        && data.content is string && data.content.size() >= 1 && data.content.size() <= 8000
+        && data.pinned is bool
+        && data.published is bool
+        && data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 64
+        && (!('thumbnailUrl' in data) || (data.thumbnailUrl is string && data.thumbnailUrl.size() <= 500))
+        && (!('scheduledFor' in data) || (data.scheduledFor is string && data.scheduledFor.size() <= 64))
+        && data.publishedAt is string && data.publishedAt.size() <= 64
+        && data.updatedAt == request.time;
+    }
+
+    function isValidEvent(data) {
+      return data.keys().hasAll(['title', 'description', 'eventDate', 'modeSlug', 'registrationOpen', 'maxParticipants', 'participantCount', 'status', 'updatedAt'])
+        && data.keys().hasOnly(['title', 'description', 'eventDate', 'modeSlug', 'registrationOpen', 'maxParticipants', 'participantCount', 'status', 'winnerText', 'updatedAt'])
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 140
+        && data.description is string && data.description.size() <= 2500
+        && data.eventDate is string && data.eventDate.size() >= 1 && data.eventDate.size() <= 64
+        && data.modeSlug is string && data.modeSlug.size() <= 64
+        && data.registrationOpen is bool
+        && data.maxParticipants is int && data.maxParticipants >= 1 && data.maxParticipants <= 10000
+        && data.participantCount is int && data.participantCount >= 0 && data.participantCount <= 10000
+        && data.status in ['Upcoming', 'Live', 'Completed']
+        && (!('winnerText' in data) || (data.winnerText is string && data.winnerText.size() <= 300))
+        && data.updatedAt == request.time;
+    }
+
+    function isValidEventRegistration(data) {
+      return data.keys().hasAll(['uid', 'minecraftUsername', 'createdAt'])
+        && data.keys().hasOnly(['uid', 'minecraftUsername', 'createdAt'])
+        && data.uid == request.auth.uid
+        && data.minecraftUsername is string && data.minecraftUsername.size() >= 3 && data.minecraftUsername.size() <= 16
+        && data.minecraftUsername.matches('^[a-zA-Z0-9_]+$')
+        && data.createdAt == request.time;
+    }
+
+    function isValidStaffMember(data) {
+      return data.keys().hasAll(['name', 'minecraftUsername', 'role', 'bio', 'displayOrder', 'updatedAt'])
+        && data.keys().hasOnly(['name', 'minecraftUsername', 'role', 'avatarUrl', 'bio', 'displayOrder', 'updatedAt'])
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 64
+        && data.minecraftUsername is string && data.minecraftUsername.size() >= 1 && data.minecraftUsername.size() <= 32
+        && data.role in ['Owner', 'Admin', 'Moderator', 'Helper', 'Developer']
+        && data.bio is string && data.bio.size() <= 400
+        && data.displayOrder is int && data.displayOrder >= 0 && data.displayOrder <= 1000
+        && (!('avatarUrl' in data) || (data.avatarUrl is string && data.avatarUrl.size() <= 500))
+        && data.updatedAt == request.time;
+    }
+
+    function isValidPlayer(data) {
+      return data.keys().hasAll(['username', 'uuid', 'rank', 'firstJoined', 'playtimeHours', 'kills', 'deaths', 'balance', 'wins', 'level', 'dataSource', 'featured', 'publicVisible', 'updatedAt'])
+        && data.keys().hasOnly(['username', 'uuid', 'rank', 'firstJoined', 'playtimeHours', 'kills', 'deaths', 'balance', 'wins', 'level', 'achievements', 'dataSource', 'featured', 'publicVisible', 'updatedAt'])
+        && data.username is string && data.username.size() >= 1 && data.username.size() <= 32
+        && data.uuid is string && data.uuid.size() <= 64
+        && data.rank is string && data.rank.size() >= 1 && data.rank.size() <= 40
+        && data.firstJoined is string && data.firstJoined.size() <= 40
+        && data.playtimeHours is number && data.playtimeHours >= 0
+        && data.kills is int && data.kills >= 0
+        && data.deaths is int && data.deaths >= 0
+        && data.balance is number && data.balance >= 0
+        && data.wins is int && data.wins >= 0
+        && data.level is int && data.level >= 0
+        && data.dataSource in ['demo', 'server_api']
+        && data.featured is bool
+        && data.publicVisible is bool
+        && (!('achievements' in data) || (data.achievements is list && data.achievements.size() <= 30))
+        && data.updatedAt == request.time;
+    }
+
+    function isValidUserPrivate(data) {
+      return data.keys().hasAll(['uid', 'email', 'displayName', 'websiteRole', 'accountStatus', 'profileVisible', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'email', 'displayName', 'minecraftUsername', 'minecraftUuid', 'websiteRole', 'accountStatus', 'profileVisible', 'notifications', 'createdAt', 'updatedAt'])
+        && data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 160
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80
+        && data.websiteRole in ['Player', 'Support Staff', 'Content Manager', 'Moderator', 'Administrator', 'Super Admin']
+        && data.accountStatus in ['Active', 'Suspended']
+        && data.profileVisible is bool
+        && (!('minecraftUsername' in data) || (data.minecraftUsername is string && data.minecraftUsername.size() <= 32))
+        && (!('minecraftUuid' in data) || (data.minecraftUuid is string && data.minecraftUuid.size() <= 64))
+        && (!('notifications' in data) || (data.notifications is list && data.notifications.size() <= 30))
+        && data.updatedAt == request.time;
+    }
+
+    function isValidSupportTicket(data) {
+      return data.keys().hasAll(['ownerUid', 'ownerName', 'subject', 'category', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerUid', 'ownerName', 'subject', 'category', 'status', 'assignedStaff', 'createdAt', 'updatedAt'])
+        && data.ownerUid is string && data.ownerUid.size() >= 1 && data.ownerUid.size() <= 128
+        && data.ownerName is string && data.ownerName.size() >= 1 && data.ownerName.size() <= 80
+        && data.subject is string && data.subject.size() >= 3 && data.subject.size() <= 160
+        && data.category in ['Appeal', 'Account', 'Bug Report', 'Store', 'General']
+        && data.status in ['Open', 'In Progress', 'Resolved', 'Closed']
+        && (!('assignedStaff' in data) || (data.assignedStaff is string && data.assignedStaff.size() <= 80))
+        && data.updatedAt == request.time;
+    }
+
+    function isValidSupportMessage(data) {
+      return data.keys().hasAll(['authorUid', 'authorName', 'isStaff', 'body', 'createdAt'])
+        && data.keys().hasOnly(['authorUid', 'authorName', 'isStaff', 'body', 'createdAt'])
+        && data.authorUid == request.auth.uid
+        && data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 80
+        && data.isStaff is bool
+        && data.body is string && data.body.size() >= 1 && data.body.size() <= 2000
+        && data.createdAt == request.time;
+    }
+
+    function isValidAdminRole(data) {
+      return data.keys().hasAll(['name', 'description', 'permissions', 'updatedAt'])
+        && data.keys().hasOnly(['name', 'description', 'permissions', 'updatedAt'])
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 64
+        && data.description is string && data.description.size() <= 240
+        && data.permissions is list && data.permissions.size() <= 30
+        && data.updatedAt == request.time;
+    }
+
+    function isValidStaffAssignment(data) {
+      return data.keys().hasAll(['uid', 'email', 'roleName', 'permissions', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'email', 'roleName', 'permissions', 'updatedAt'])
+        && data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128
+        && data.email is string && data.email.size() <= 160
+        && data.roleName is string && data.roleName.size() >= 1 && data.roleName.size() <= 64
+        && data.permissions is list && data.permissions.size() <= 30
+        && data.updatedAt == request.time;
+    }
+
+    function isValidAdminDoc(data) {
+      return data.keys().hasAll(['uid', 'email', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'email', 'updatedAt'])
+        && data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128
+        && data.email is string && data.email.size() <= 160
+        && data.updatedAt == request.time;
+    }
+
+    function isValidAuditLog(data) {
+      return data.keys().hasAll(['actorUid', 'actorEmail', 'action', 'target', 'createdAt'])
+        && data.keys().hasOnly(['actorUid', 'actorEmail', 'action', 'target', 'details', 'createdAt'])
+        && data.actorUid == request.auth.uid
+        && data.actorEmail is string && data.actorEmail.size() <= 160
+        && data.action is string && data.action.size() >= 1 && data.action.size() <= 120
+        && data.target is string && data.target.size() >= 1 && data.target.size() <= 160
+        && (!('details' in data) || (data.details is string && data.details.size() <= 500))
+        && data.createdAt == request.time;
+    }
+
+    function isValidPage(data) {
+      return data.keys().hasAll(['slug', 'title', 'sections', 'updatedAt'])
+        && data.keys().hasOnly(['slug', 'title', 'sections', 'updatedAt'])
+        && data.slug is string && data.slug.size() >= 1 && data.slug.size() <= 64
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 120
+        && data.sections is list && data.sections.size() <= 20
+        && data.updatedAt == request.time;
+    }
+
+    // Collection Rules
+    match /siteSettings/{settingId} {
+      allow get: if isValidId(settingId);
+      allow list: if false;
+      allow create, update: if isValidId(settingId)
+        && (
+          hasPerm('manage_visual_editor') ||
+          hasPerm('manage_global_settings') ||
+          hasPerm('manage_server_config') ||
+          hasPerm('manage_leaderboards')
+        )
+        && isValidWebsiteSettings(incoming());
+      allow delete: if false;
+    }
+
+    match /gameModes/{modeId} {
+      allow get: if isValidId(modeId);
+      allow list: if true;
+      allow create, update: if isValidId(modeId)
+        && hasPerm('manage_game_modes')
+        && isValidGameMode(incoming());
+      allow delete: if isValidId(modeId) && hasPerm('manage_game_modes');
+    }
+
+    match /announcements/{announcementId} {
+      allow get: if isValidId(announcementId) && (existing().published == true || hasPerm('manage_announcements'));
+      allow list: if resource.data.published == true || hasPerm('manage_announcements');
+      allow create, update: if isValidId(announcementId)
+        && hasPerm('manage_announcements')
+        && isValidAnnouncement(incoming());
+      allow delete: if isValidId(announcementId) && hasPerm('manage_announcements');
+    }
+
+    match /events/{eventId} {
+      allow get: if isValidId(eventId);
+      allow list: if true;
+      allow create: if isValidId(eventId)
+        && hasPerm('manage_events')
+        && isValidEvent(incoming());
+      allow update: if isValidId(eventId)
+        && isValidEvent(incoming())
+        && (
+          hasPerm('manage_events') ||
+          (
+            isVerifiedUser()
+            && existing().registrationOpen == true
+            && existing().participantCount < existing().maxParticipants
+            && incoming().diff(existing()).affectedKeys().hasOnly(['participantCount', 'updatedAt'])
+            && incoming().participantCount == existing().participantCount + 1
+            && existsAfter(/databases/$(database)/documents/events/$(eventId)/registrations/$(request.auth.uid))
+          )
+        );
+      allow delete: if isValidId(eventId) && hasPerm('manage_events');
+
+      match /registrations/{uid} {
+        allow get: if isValidId(eventId) && isValidId(uid) && (isOwner(uid) || hasPerm('manage_events'));
+        allow list: if isValidId(eventId) && (hasPerm('manage_events') || (isVerifiedUser() && resource.data.uid == request.auth.uid));
+        allow create: if isValidId(eventId) && isValidId(uid)
+          && isOwner(uid)
+          && isValidEventRegistration(incoming())
+          && exists(/databases/$(database)/documents/events/$(eventId))
+          && get(/databases/$(database)/documents/events/$(eventId)).data.registrationOpen == true
+          && get(/databases/$(database)/documents/events/$(eventId)).data.participantCount < get(/databases/$(database)/documents/events/$(eventId)).data.maxParticipants;
+        allow update, delete: if isValidId(eventId) && isValidId(uid) && hasPerm('manage_events');
+      }
+    }
+
+    match /staffMembers/{staffId} {
+      allow get: if isValidId(staffId);
+      allow list: if true;
+      allow create, update: if isValidId(staffId)
+        && hasPerm('manage_staff')
+        && isValidStaffMember(incoming());
+      allow delete: if isValidId(staffId) && hasPerm('manage_staff');
+    }
+
+    match /players/{playerId} {
+      allow get: if isValidId(playerId) && (existing().publicVisible == true || hasPerm('manage_players'));
+      allow list: if resource.data.publicVisible == true || hasPerm('manage_players');
+      allow create, update: if isValidId(playerId)
+        && hasPerm('manage_players')
+        && isValidPlayer(incoming());
+      allow delete: if isValidId(playerId) && hasPerm('manage_players');
+    }
+
+    match /usersPrivate/{uid} {
+      allow get: if isValidId(uid) && (isOwner(uid) || hasPerm('manage_players'));
+      allow list: if hasPerm('manage_players') || (isVerifiedUser() && resource.data.uid == request.auth.uid);
+      allow create: if isValidId(uid)
+        && isValidUserPrivate(incoming())
+        && incoming().createdAt == request.time
+        && (
+          (
+            isOwner(uid)
+            && incoming().uid == request.auth.uid
+            && incoming().email == request.auth.token.email
+            && incoming().websiteRole == 'Player'
+            && incoming().accountStatus == 'Active'
+          ) || hasPerm('manage_players')
+        );
+      allow update: if isValidId(uid)
+        && isValidUserPrivate(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && (
+          (
+            isOwner(uid)
+            && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'minecraftUsername', 'minecraftUuid', 'profileVisible', 'updatedAt'])
+          ) || hasPerm('manage_players')
+        );
+      allow delete: if isValidId(uid) && isSuperAdmin();
+    }
+
+    match /supportTickets/{ticketId} {
+      allow get: if isValidId(ticketId) && (
+        (isVerifiedUser() && existing().ownerUid == request.auth.uid) ||
+        hasPerm('manage_support')
+      );
+      allow list: if hasPerm('manage_support') || (isVerifiedUser() && resource.data.ownerUid == request.auth.uid);
+      allow create: if isValidId(ticketId)
+        && isVerifiedUser()
+        && isValidSupportTicket(incoming())
+        && incoming().ownerUid == request.auth.uid
+        && incoming().status == 'Open'
+        && incoming().createdAt == request.time;
+      allow update: if isValidId(ticketId)
+        && isValidSupportTicket(incoming())
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().createdAt == existing().createdAt
+        && (
+          hasPerm('manage_support') ||
+          (
+            isVerifiedUser()
+            && existing().ownerUid == request.auth.uid
+            && existing().status != 'Closed'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+            && incoming().status == 'Closed'
+          )
+        );
+      allow delete: if isValidId(ticketId) && isSuperAdmin();
+
+      match /messages/{messageId} {
+        allow get: if isValidId(ticketId) && isValidId(messageId) && (
+          hasPerm('manage_support') ||
+          (isVerifiedUser() && get(/databases/$(database)/documents/supportTickets/$(ticketId)).data.ownerUid == request.auth.uid)
+        );
+        allow list: if isValidId(ticketId) && (
+          hasPerm('manage_support') ||
+          (isVerifiedUser() && get(/databases/$(database)/documents/supportTickets/$(ticketId)).data.ownerUid == request.auth.uid)
+        );
+        allow create: if isValidId(ticketId) && isValidId(messageId)
+          && isValidSupportMessage(incoming())
+          && exists(/databases/$(database)/documents/supportTickets/$(ticketId))
+          && (
+            (hasPerm('manage_support') && incoming().isStaff == true) ||
+            (
+              isVerifiedUser()
+              && get(/databases/$(database)/documents/supportTickets/$(ticketId)).data.ownerUid == request.auth.uid
+              && get(/databases/$(database)/documents/supportTickets/$(ticketId)).data.status != 'Closed'
+              && incoming().isStaff == false
+            )
+          );
+        allow update, delete: if false;
+      }
+    }
+
+    match /adminRoles/{roleId} {
+      allow get, list: if isAdmin();
+      allow create, update: if isValidId(roleId) && isSuperAdmin() && isValidAdminRole(incoming());
+      allow delete: if isValidId(roleId) && isSuperAdmin();
+    }
+
+    match /staffRoleAssignments/{uid} {
+      allow get: if isValidId(uid) && (isOwner(uid) || isSuperAdmin());
+      allow list: if isSuperAdmin();
+      allow create, update: if isValidId(uid) && isSuperAdmin() && isValidStaffAssignment(incoming());
+      allow delete: if isValidId(uid) && isSuperAdmin();
+    }
+
+    match /admins/{uid} {
+      allow get: if isValidId(uid) && (isOwner(uid) || isSuperAdmin());
+      allow list: if isSuperAdmin();
+      allow create, update: if isValidId(uid) && isSuperAdmin() && isValidAdminDoc(incoming());
+      allow delete: if isValidId(uid) && isSuperAdmin();
+    }
+
+    match /auditLogs/{logId} {
+      allow get, list: if isAdmin();
+      allow create: if isValidId(logId) && isAdmin() && isValidAuditLog(incoming());
+      allow update, delete: if false;
+    }
+
+    match /pages/{pageId} {
+      allow get: if isValidId(pageId);
+      allow list: if true;
+      allow create, update: if isValidId(pageId)
+        && hasPerm('manage_visual_editor')
+        && isValidPage(incoming());
+      allow delete: if isValidId(pageId) && isSuperAdmin();
+    }
+  }
+}

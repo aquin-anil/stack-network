@@ -1,0 +1,8 @@
+{
+  "name": "STACK CLOUD",
+  "description": "Minecraft Java & Bedrock multiplayer network portal with live server status, game modes, leaderboards, player dashboard, and Super Admin CMS backed by Firebase Firestore.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

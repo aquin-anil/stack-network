@@ -1,0 +1,293 @@
+{
+  "entities": {
+    "WebsiteSettings": {
+      "title": "WebsiteSettings",
+      "description": "Global site, visual theme, hero, sections, server connection, integrations, and SEO settings",
+      "type": "object",
+      "properties": {
+        "siteName": { "type": "string", "maxLength": 64 },
+        "logoUrl": { "type": "string", "maxLength": 500 },
+        "faviconUrl": { "type": "string", "maxLength": 500 },
+        "primaryColor": { "type": "string", "maxLength": 16 },
+        "accentColor": { "type": "string", "maxLength": 16 },
+        "backgroundColor": { "type": "string", "maxLength": 16 },
+        "secondaryColor": { "type": "string", "maxLength": 16 },
+        "cardColor": { "type": "string", "maxLength": 16 },
+        "heroHeadline": { "type": "string", "maxLength": 160 },
+        "heroDescription": { "type": "string", "maxLength": 600 },
+        "heroImageUrl": { "type": "string", "maxLength": 500 },
+        "javaIp": { "type": "string", "maxLength": 120 },
+        "bedrockIp": { "type": "string", "maxLength": 120 },
+        "bedrockPort": { "type": "number" },
+        "javaSupported": { "type": "boolean" },
+        "bedrockSupported": { "type": "boolean" },
+        "supportedVersions": { "type": "string", "maxLength": 120 },
+        "serverRegion": { "type": "string", "maxLength": 64 },
+        "serverUptime": { "type": "string", "maxLength": 32 },
+        "serverDescription": { "type": "string", "maxLength": 1000 },
+        "maintenanceMode": { "type": "boolean" },
+        "registrationEnabled": { "type": "boolean" },
+        "discordInviteUrl": { "type": "string", "maxLength": 300 },
+        "discordGuildId": { "type": "string", "maxLength": 40 },
+        "customCss": { "type": "string", "maxLength": 12000 },
+        "seoTitle": { "type": "string", "maxLength": 160 },
+        "seoDescription": { "type": "string", "maxLength": 400 },
+        "timezone": { "type": "string", "maxLength": 64 },
+        "footerText": { "type": "string", "maxLength": 300 },
+        "navLinks": { "type": "array", "maxItems": 12 },
+        "sections": { "type": "array", "maxItems": 16 },
+        "socialLinks": { "type": "array", "maxItems": 12 },
+        "integrations": { "type": "object" },
+        "leaderboardConfig": { "type": "object" },
+        "rulesContent": { "type": "array", "maxItems": 12 },
+        "faqItems": { "type": "array", "maxItems": 25 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["siteName", "heroHeadline", "javaIp"]
+    },
+    "GameMode": {
+      "title": "GameMode",
+      "description": "Minecraft network game mode details",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "name": { "type": "string", "maxLength": 80 },
+        "tagline": { "type": "string", "maxLength": 180 },
+        "description": { "type": "string", "maxLength": 3000 },
+        "bannerUrl": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["Online", "Offline", "Maintenance"] },
+        "serverAddress": { "type": "string", "maxLength": 140 },
+        "featured": { "type": "boolean" },
+        "hidden": { "type": "boolean" },
+        "displayOrder": { "type": "number" },
+        "playerCount": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "name", "status", "displayOrder"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Community news, updates, maintenance notices, and events",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 160 },
+        "category": { "type": "string", "enum": ["Update", "Maintenance", "Event", "Feature", "Important"] },
+        "summary": { "type": "string", "maxLength": 400 },
+        "content": { "type": "string", "maxLength": 8000 },
+        "thumbnailUrl": { "type": "string", "maxLength": 500 },
+        "pinned": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "authorName": { "type": "string", "maxLength": 64 },
+        "publishedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "content", "published"]
+    },
+    "Event": {
+      "title": "Event",
+      "description": "Scheduled network tournament or community event",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 140 },
+        "description": { "type": "string", "maxLength": 2500 },
+        "eventDate": { "type": "string", "maxLength": 64 },
+        "modeSlug": { "type": "string", "maxLength": 64 },
+        "registrationOpen": { "type": "boolean" },
+        "maxParticipants": { "type": "number" },
+        "participantCount": { "type": "number" },
+        "status": { "type": "string", "enum": ["Upcoming", "Live", "Completed"] },
+        "winnerText": { "type": "string", "maxLength": 300 }
+      },
+      "required": ["title", "eventDate", "status"]
+    },
+    "EventRegistration": {
+      "title": "EventRegistration",
+      "description": "Player registration for a network event",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "minecraftUsername": { "type": "string", "maxLength": 32 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "minecraftUsername", "createdAt"]
+    },
+    "StaffMember": {
+      "title": "StaffMember",
+      "description": "Public staff member roster entry",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 64 },
+        "minecraftUsername": { "type": "string", "maxLength": 32 },
+        "role": { "type": "string", "enum": ["Owner", "Admin", "Moderator", "Helper", "Developer"] },
+        "avatarUrl": { "type": "string", "maxLength": 500 },
+        "bio": { "type": "string", "maxLength": 400 },
+        "displayOrder": { "type": "number" }
+      },
+      "required": ["name", "minecraftUsername", "role", "displayOrder"]
+    },
+    "Player": {
+      "title": "Player",
+      "description": "Public Minecraft player profile and leaderboard statistics",
+      "type": "object",
+      "properties": {
+        "username": { "type": "string", "maxLength": 32 },
+        "uuid": { "type": "string", "maxLength": 64 },
+        "rank": { "type": "string", "maxLength": 40 },
+        "firstJoined": { "type": "string", "maxLength": 40 },
+        "playtimeHours": { "type": "number" },
+        "kills": { "type": "number" },
+        "deaths": { "type": "number" },
+        "balance": { "type": "number" },
+        "wins": { "type": "number" },
+        "level": { "type": "number" },
+        "dataSource": { "type": "string", "enum": ["demo", "server_api"] },
+        "featured": { "type": "boolean" },
+        "publicVisible": { "type": "boolean" }
+      },
+      "required": ["username", "rank", "dataSource", "publicVisible"]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Private user account data and linked Minecraft identity (PII isolated)",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 160 },
+        "displayName": { "type": "string", "maxLength": 80 },
+        "minecraftUsername": { "type": "string", "maxLength": 32 },
+        "minecraftUuid": { "type": "string", "maxLength": 64 },
+        "websiteRole": { "type": "string", "enum": ["Player", "Support Staff", "Content Manager", "Moderator", "Administrator", "Super Admin"] },
+        "accountStatus": { "type": "string", "enum": ["Active", "Suspended"] },
+        "profileVisible": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "websiteRole", "accountStatus", "createdAt"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Player support ticket",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "ownerName": { "type": "string", "maxLength": 80 },
+        "subject": { "type": "string", "maxLength": 160 },
+        "category": { "type": "string", "enum": ["Appeal", "Account", "Bug Report", "Store", "General"] },
+        "status": { "type": "string", "enum": ["Open", "In Progress", "Resolved", "Closed"] },
+        "assignedStaff": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "subject", "category", "status", "createdAt"]
+    },
+    "SupportMessage": {
+      "title": "SupportMessage",
+      "description": "Message within a support ticket",
+      "type": "object",
+      "properties": {
+        "authorUid": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 80 },
+        "isStaff": { "type": "boolean" },
+        "body": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorUid", "body", "createdAt"]
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Configurable RBAC role with granular permissions",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 64 },
+        "description": { "type": "string", "maxLength": 240 },
+        "permissionsCount": { "type": "number" }
+      },
+      "required": ["name"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable administrative action log",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string", "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 160 },
+        "action": { "type": "string", "maxLength": 120 },
+        "target": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "action", "target", "createdAt"]
+    },
+    "Page": {
+      "title": "Page",
+      "description": "CMS / Rules / FAQ content document",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "maxLength": 64 },
+        "title": { "type": "string", "maxLength": 120 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "title"]
+    }
+  },
+  "firestore": {
+    "/siteSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/WebsiteSettings" },
+      "description": "Global website configuration and visual editor settings"
+    },
+    "/gameModes/{modeId}": {
+      "schema": { "$ref": "#/entities/GameMode" },
+      "description": "Game mode directory and detail pages"
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "News and announcements"
+    },
+    "/events/{eventId}": {
+      "schema": { "$ref": "#/entities/Event" },
+      "description": "Network events"
+    },
+    "/events/{eventId}/registrations/{uid}": {
+      "schema": { "$ref": "#/entities/EventRegistration" },
+      "description": "Event participant registrations"
+    },
+    "/staffMembers/{staffId}": {
+      "schema": { "$ref": "#/entities/StaffMember" },
+      "description": "Public staff roster"
+    },
+    "/players/{playerId}": {
+      "schema": { "$ref": "#/entities/Player" },
+      "description": "Public player profiles and leaderboard stats"
+    },
+    "/usersPrivate/{uid}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Private user account records (PII isolated)"
+    },
+    "/supportTickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/SupportTicket" },
+      "description": "Player support tickets"
+    },
+    "/supportTickets/{ticketId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/SupportMessage" },
+      "description": "Messages inside support tickets"
+    },
+    "/adminRoles/{roleId}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "RBAC role definitions and permission maps"
+    },
+    "/staffRoleAssignments/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Server-checked role assignment per staff UID"
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Bootstrapped and promoted administrator UID allowlist"
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable admin audit log"
+    },
+    "/pages/{pageId}": {
+      "schema": { "$ref": "#/entities/Page" },
+      "description": "Editable rules, FAQ, and informational CMS pages"
+    }
+  }
+}
