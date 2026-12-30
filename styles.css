@@ -9,3 +9,78 @@
 .brand-mark{width:42px;height:42px;display:grid;place-items:center;border:1px solid #d4a5ff88;border-radius:12px;background:linear-gradient(135deg,#45216a,#17102b);color:#f3ddff;font:700 .9rem var(--display);letter-spacing:-.04em;box-shadow:0 0 22px #a45de544}.server-icon.brand-mark{font-size:1.25rem}.footer-inner .brand-mark{width:34px;height:34px;border-radius:9px}@media(max-width:740px){.brand-mark{width:37px;height:37px}}
 
 .brand-logo{width:58px;height:54px;object-fit:contain;border-radius:9px;filter:drop-shadow(0 3px 12px #b75bff55)}.footer-inner .brand-logo{width:48px;height:44px}@media(max-width:740px){.brand-logo{width:49px;height:46px}}
+
+
+/* STACK NETWORK visual refinement */
+:root{--bg:#090d0b;--panel:#111815;--text:#f5f7f4;--muted:#aebbb1;--purple:#dc5260;--pink:#8fd3a6;--line:#ffffff18}
+html,body{background:#090d0b}
+.header{background:linear-gradient(180deg,#080b0af2 0%,#080b0ac9 62%,transparent 100%);backdrop-filter:blur(10px)}
+.brand b,.section-heading h2 em,.community-copy h3 em{color:#e16b70}
+.nav-cta{border-color:#d85b645e;background:#a52d382e}
+.nav-cta:hover{background:#a52d38}
+.header nav a:after{background:#d95b65}
+.hero{min-height:760px}
+.hero-art{background-image:linear-gradient(180deg,#080b0a40,#080b0a42),url('assets/Minecraft Sunset Castle Standoff.webp');background-position:center;background-size:cover}
+.hero-overlay{background:linear-gradient(180deg,#080b0ac2 0%,#080b0a22 28%,#080b0a66 62%,#090d0b 100%),radial-gradient(ellipse at 50% 48%,#10221922,transparent 66%)}
+.eyebrow,.overline{color:#a9d9b5}
+.primary{background:linear-gradient(135deg,#b83b48,#842c36);border-color:#e57b82;box-shadow:0 9px 28px #9b303c45}
+.primary:hover{filter:brightness(1.15)}
+.ghost{background:#101713c9;border-color:#d9e5dc55}
+.ticker{background:#0d1510;border-color:#b5d6bf18}
+.ticker-inner b{color:#9ac9a7}
+.section-heading h2 em{color:#9bcba6}
+.community-card{border-color:#8bb69a38;background:linear-gradient(115deg,#17221bf5 0%,#111a15f0 58%,#1a1718e8 100%);box-shadow:0 24px 70px #020604a6}
+.pill{border-color:#9bcba64d;color:#b8e1c1}
+.pulse{background:#80d69a;box-shadow:0 0 12px #80d69a}
+.text-link{color:#b9e4c2}
+.discord-card{background:#111a15;border-color:#ffffff25}
+.discord-cover{height:112px;background:radial-gradient(ellipse at 78% 20%,#b43b483d,transparent 46%),linear-gradient(120deg,#1b3023,#121b16 58%,#2a171a)}
+.server-icon{border-color:#111a15}
+.discord-mark{color:#a6d8b1}
+.discord-name small{color:#a9b7ad}
+.discord-invite{border-color:#8dc69b4d;background:linear-gradient(110deg,#3b8e5220,#0e1711)}
+.discord-invite:hover{border-color:#9bd6a8;background:linear-gradient(110deg,#3b8e5233,#0e1711)}
+.discord-invite small,.discord-invite>span:last-child{color:#a9ddb5}
+.discord-button{background:linear-gradient(120deg,#287b45,#1d6037);border-color:#76c78d;color:#fff;box-shadow:0 8px 24px #14502d44}
+.discord-button:hover{background:linear-gradient(120deg,#329153,#236e40)}
+.community-pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.pillar-card{display:flex;align-items:flex-start;gap:15px;padding:22px 20px;border:1px solid #ffffff17;border-radius:12px;background:linear-gradient(145deg,#121c16,#101512);transition:transform .25s,border-color .25s,background .25s}
+.pillar-card:hover{transform:translateY(-4px);border-color:#8cc69a70;background:linear-gradient(145deg,#17251b,#111914)}
+.pillar-icon{flex:none;width:38px;height:38px;display:grid;place-items:center;border:1px solid #8cc69a55;border-radius:10px;background:#2e75402b;color:#b6e4c0;font-size:1.1rem}
+.pillar-card h4{margin:1px 0 5px;font:700 .78rem var(--display);letter-spacing:.08em;color:#e9f3eb}
+.pillar-card p{margin:0;color:#aebbb1;font-size:.84rem;line-height:1.55}
+.video-section{background:radial-gradient(ellipse at 50% 0%,#1c2a2040 0%,#0d130f 52%,#090d0b 100%);border-color:#ffffff0d}
+.empty-state{background:#121a15;border-color:#ffffff1c}
+.empty-state:after{background:linear-gradient(90deg,#121a15 0%,#121a15ed 35%,#121a15a6 64%,transparent 100%)}
+.video-card{background:#111a15}
+.video-card:hover{border-color:#93cda0}
+.watch{background:#101b13d9;border-color:#b5e2bf}
+.roster{grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:14px}
+.member{min-height:94px;padding:17px 48px 17px 17px;border-color:#ffffff18;background:linear-gradient(135deg,#17221b,#111814);transition:transform .22s,border-color .22s,box-shadow .22s}
+.member:hover{transform:translateY(-3px);border-color:#8fc79c70;box-shadow:0 14px 34px #02060477}
+.avatar{width:60px;height:60px;border:1px solid #ffffff20;background:linear-gradient(135deg,#285b39,#1b3022);color:#e4f5e7}
+.member-name{color:#f5f7f4}
+.member-role{color:#a8d8b3}
+.member-link-icon{border-color:#9acba855;color:#b6e2c0}
+.member:hover .member-link-icon{background:#4a8e592d}
+.team-note{border-color:#ffffff18;background:linear-gradient(140deg,#17221b,#101612)}
+.team-symbol{color:#a7d9b3}
+.discord-join-section{padding:38px 0 12px;background:linear-gradient(180deg,#090d0b,#101a13 55%,#090d0b)}
+.discord-join{position:relative;display:grid;grid-template-columns:130px minmax(0,1fr) auto;align-items:center;gap:32px;padding:42px clamp(24px,5vw,58px);overflow:hidden;border:1px solid #8ec79b45;border-radius:18px;background:radial-gradient(ellipse at 0% 0%,#2b6b3a40,transparent 50%),radial-gradient(ellipse at 100% 100%,#9c303d24,transparent 48%),linear-gradient(120deg,#142019,#101713 60%,#191416);box-shadow:0 25px 70px #02060488}
+.discord-orbit{width:112px;height:112px;display:grid;place-items:center;border:1px solid #8ec79b77;border-radius:32px;background:linear-gradient(145deg,#2c7141,#163d27);box-shadow:0 0 0 12px #8ec79b0b,0 0 50px #419b5b2c;transform:rotate(-7deg)}
+.discord-orbit span{font-size:3.3rem;color:#e9f8ec;transform:rotate(7deg)}
+.discord-join-copy .overline{color:#a9d9b5}
+.discord-join-copy h2{margin:8px 0;font:700 clamp(2rem,4vw,3.2rem)/1.1 var(--display);letter-spacing:-.06em}
+.discord-join-copy h2 em{font-style:normal;color:#a4d8b0}
+.discord-join-copy p{max-width:58ch;margin:0;color:#b8c4ba}
+.discord-join-actions{display:flex;align-items:center;gap:16px;margin-top:20px}
+.invite-note{color:#9eada2;font-size:.78rem}
+.discord-join-mark{align-self:end;white-space:nowrap;color:#b8e1c1;font:700 .76rem var(--display);letter-spacing:.04em}
+.discord-join-mark span{padding-left:5px}
+.footer-inner>a:last-child{color:#b3dfbd}
+.footer-bottom span{color:#a1d3ac}
+:focus-visible{outline-color:#a9dfb5}
+@media(max-width:900px){.discord-join{grid-template-columns:88px minmax(0,1fr);gap:24px}.discord-orbit{width:82px;height:82px;border-radius:24px}.discord-orbit span{font-size:2.5rem}.discord-join-mark{grid-column:2;align-self:auto}}
+@media(max-width:740px){.community-pillars{grid-template-columns:1fr;gap:10px}.pillar-card{padding:17px}.hero-art{background-position:55% center}.discord-join{grid-template-columns:1fr;padding:28px 23px;gap:20px}.discord-orbit{width:68px;height:68px;border-radius:20px}.discord-orbit span{font-size:2rem}.discord-join-mark{grid-column:1;white-space:normal}.discord-join-actions{align-items:flex-start;flex-direction:column;gap:9px}.discord-join-copy p{font-size:.92rem}.discord-join-section{padding-top:12px}.member{min-height:88px}.discord-cover{height:90px}}
+@media(max-width:420px){.discord-join{padding:24px 18px}.discord-join-mark{font-size:.69rem}.community-card{padding:22px 17px}}
+@media(prefers-reduced-motion:reduce){.pillar-card,.member,.video-card{transform:none!important}}
