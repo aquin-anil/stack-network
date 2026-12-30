@@ -96,3 +96,10 @@ html,body{background:#090d0b}
 .footer-credit-link:focus-visible{outline:2px solid #a9dfb5;outline-offset:4px;border-radius:3px}
 @keyframes footer-heartbeat{0%,100%{transform:scale(1)}12%{transform:scale(1.18)}24%{transform:scale(1)}36%{transform:scale(1.12)}48%{transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.footer-heart{animation:none}}
+
+
+/* Uploaded Minecraft artwork for the existing Discord invitation banner */
+.discord-cover{position:relative;isolation:isolate;overflow:hidden;background:#101713}
+.discord-cover img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center 46%;z-index:-1}
+.discord-cover:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,#05090612 0%,#05090628 58%,#05090666 100%)}
+@media(max-width:740px){.discord-cover img{object-position:center 44%}}
