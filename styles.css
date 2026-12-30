@@ -84,3 +84,15 @@ html,body{background:#090d0b}
 @media(max-width:740px){.community-pillars{grid-template-columns:1fr;gap:10px}.pillar-card{padding:17px}.hero-art{background-position:55% center}.discord-join{grid-template-columns:1fr;padding:28px 23px;gap:20px}.discord-orbit{width:68px;height:68px;border-radius:20px}.discord-orbit span{font-size:2rem}.discord-join-mark{grid-column:1;white-space:normal}.discord-join-actions{align-items:flex-start;flex-direction:column;gap:9px}.discord-join-copy p{font-size:.92rem}.discord-join-section{padding-top:12px}.member{min-height:88px}.discord-cover{height:90px}}
 @media(max-width:420px){.discord-join{padding:24px 18px}.discord-join-mark{font-size:.69rem}.community-card{padding:22px 17px}}
 @media(prefers-reduced-motion:reduce){.pillar-card,.member,.video-card{transform:none!important}}
+
+
+/* Footer creator credit */
+.footer-bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px}
+.footer-heart{display:inline-block;color:#f06b78;font-size:1.05em;line-height:1;animation:footer-heartbeat 1.8s ease-in-out infinite}
+.footer-credit-separator{opacity:.55}
+.footer-credit-link{color:#c0e9c9;font-weight:800;text-decoration:none;letter-spacing:.045em;transition:color .2s,text-shadow .2s}
+.footer-credit-link:hover{color:#fff;text-shadow:0 0 14px #8bd99b88}
+.footer-credit-link span{font-size:.85em}
+.footer-credit-link:focus-visible{outline:2px solid #a9dfb5;outline-offset:4px;border-radius:3px}
+@keyframes footer-heartbeat{0%,100%{transform:scale(1)}12%{transform:scale(1.18)}24%{transform:scale(1)}36%{transform:scale(1.12)}48%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.footer-heart{animation:none}}
