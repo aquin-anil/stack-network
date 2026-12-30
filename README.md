@@ -1,6 +1,6 @@
-# Surge SMP Website
+# Stack Network Website
 
-A responsive, dark fantasy-themed community website for Surge SMP.
+A responsive, dark fantasy-themed community website for Stack Network.
 
 ## Features
 - Responsive landing page and mobile navigation
@@ -27,4 +27,4 @@ Edit `team.json`:
 ]
 ```
 
-The site is static and can be deployed on Vercel, Netlify or GitHub Pages. Artwork currently loads from the original Surge SMP asset host.
+The site is static and can be deployed on Vercel, Netlify or GitHub Pages. Artwork currently loads from the original Stack Network asset host.
