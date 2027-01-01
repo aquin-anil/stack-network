@@ -86,3 +86,29 @@
   display: inline-flex;
   margin-top: auto;
 }
+
+
+/* Smaller, contained store product artwork. */
+.store-media {
+  height: 165px;
+  min-height: 165px;
+  flex-basis: 165px;
+  overflow: hidden;
+}
+.store-media img {
+  width: min(76%, 170px);
+  height: 145px;
+  object-fit: contain;
+  object-position: center;
+}
+@media (max-width: 600px) {
+  .store-media {
+    height: 165px;
+    min-height: 165px;
+    flex-basis: 165px;
+  }
+  .store-media img {
+    width: min(76%, 170px);
+    height: 145px;
+  }
+}
