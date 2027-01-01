@@ -38,5 +38,5 @@ app.put('/api/admin/content/:file',requireAdmin,async(req,res)=>{if(!['team.json
 const blockedPaths=new Set(['/server.js','/package.json','/package-lock.json','.env']);
 app.use((req,res,next)=>{const p=req.path.toLowerCase();if(blockedPaths.has(p)||p.startsWith('/node_modules')||p.startsWith('/.'))return res.status(404).end();next()});
 app.use(express.static(__dirname,{dotfiles:'ignore',index:['index.html']}));
-app.get('*',(req,res)=>res.sendFile(path.join(__dirname,'index.html')));
+app.get('/admin',(req,res)=>res.sendFile(path.join(__dirname,'admin.html')));\napp.get('*',(req,res)=>res.sendFile(path.join(__dirname,'index.html')));
 app.listen(PORT,HOST,()=>console.log('STACK NETWORK running at http://'+HOST+':'+PORT));
