@@ -9,7 +9,7 @@
     "featured": true,
     "order": 1,
     "description": "Permanent VIP rank with a VIP chat prefix, 2 additional homes, exclusive cosmetic access and a VIP Discord role. Cosmetic and convenience perks only.",
-    "image": "",
+    "image": "assets/store/ranks/vip.webp",
     "duration": "Permanent",
     "purchaseLimit": 1
   },
@@ -23,7 +23,7 @@
     "featured": true,
     "order": 2,
     "description": "Permanent VIP+ rank with a premium prefix, 4 additional homes, expanded cosmetic choices and a VIP+ Discord role.",
-    "image": "",
+    "image": "assets/store/ranks/vip-plus.webp",
     "duration": "Permanent",
     "purchaseLimit": 1
   },
@@ -37,7 +37,7 @@
     "featured": true,
     "order": 3,
     "description": "Permanent MVP rank with a distinctive prefix, 6 additional homes, extra cosmetic options and an MVP Discord role.",
-    "image": "",
+    "image": "assets/store/ranks/mvp.webp",
     "duration": "Permanent",
     "purchaseLimit": 1
   },
@@ -51,7 +51,7 @@
     "featured": true,
     "order": 4,
     "description": "Top-tier permanent cosmetic rank with a LEGEND prefix, 10 additional homes, the full cosmetic collection and a special Discord role.",
-    "image": "",
+    "image": "assets/store/ranks/legend.webp",
     "duration": "Permanent",
     "purchaseLimit": 1
   },
@@ -64,7 +64,7 @@
     "featured": false,
     "order": 5,
     "description": "Try the VIP rank for 30 days: VIP prefix, 2 additional homes and VIP cosmetics.",
-    "image": "",
+    "image": "assets/store/ranks/vip-30-days.webp",
     "duration": "30 days",
     "purchaseLimit": 3
   },
@@ -77,7 +77,7 @@
     "featured": false,
     "order": 6,
     "description": "MVP rank access for 30 days with its prefix, 6 additional homes and cosmetic perks.",
-    "image": "",
+    "image": "assets/store/ranks/mvp-30-days.webp",
     "duration": "30 days",
     "purchaseLimit": 3
   },
@@ -90,7 +90,7 @@
     "featured": false,
     "order": 7,
     "description": "LEGEND rank access for 30 days with premium cosmetics and 10 additional homes.",
-    "image": "",
+    "image": "assets/store/ranks/legend-30-days.webp",
     "duration": "30 days",
     "purchaseLimit": 3
   },
@@ -103,7 +103,7 @@
     "featured": false,
     "order": 8,
     "description": "Add one extra /home location slot to your account, subject to server limits.",
-    "image": "",
+    "image": "assets/store/convenience/extra-home.webp",
     "duration": "Permanent",
     "purchaseLimit": 5
   },
@@ -116,7 +116,7 @@
     "featured": false,
     "order": 9,
     "description": "Choose an approved chat colour to personalise your messages. No gameplay advantage.",
-    "image": "",
+    "image": "assets/store/cosmetics/chat-colour.webp",
     "duration": "Permanent",
     "purchaseLimit": 1
   },
@@ -129,7 +129,7 @@
     "featured": false,
     "order": 10,
     "description": "A custom name colour from the server's approved palette.",
-    "image": "",
+    "image": "assets/store/cosmetics/name-colour.webp",
     "duration": "Permanent",
     "purchaseLimit": 1
   },
@@ -142,7 +142,7 @@
     "featured": false,
     "order": 11,
     "description": "Unlock a visual particle trail cosmetic. Effects may be limited in busy areas for performance.",
-    "image": "",
+    "image": "assets/store/cosmetics/particle-trail.webp",
     "duration": "Permanent",
     "purchaseLimit": 1
   },
@@ -155,7 +155,7 @@
     "featured": false,
     "order": 12,
     "description": "Unlock an approved cosmetic companion where supported. Cosmetic only; no combat or resource advantage.",
-    "image": "",
+    "image": "assets/store/cosmetics/cosmetic-pet.webp",
     "duration": "Permanent",
     "purchaseLimit": 1
   },
@@ -168,7 +168,7 @@
     "featured": true,
     "order": 13,
     "description": "A friendly starter bundle with a modest welcome kit and a cosmetic bonus. Exact contents are confirmed by staff before fulfilment.",
-    "image": "",
+    "image": "assets/store/bundles/survival-starter.webp",
     "duration": "One-time",
     "purchaseLimit": 1
   },
@@ -181,7 +181,7 @@
     "featured": false,
     "order": 14,
     "description": "A value bundle combining an eligible rank upgrade and cosmetic extras. Staff will confirm the included items before fulfilment.",
-    "image": "",
+    "image": "assets/store/bundles/elite.webp",
     "duration": "One-time",
     "purchaseLimit": 1
   },
@@ -194,7 +194,7 @@
     "featured": false,
     "order": 15,
     "description": "A limited seasonal collection of themed cosmetics, subject to availability and event schedule.",
-    "image": "",
+    "image": "assets/store/seasonal/seasonal-cosmetic.webp",
     "duration": "One-time",
     "purchaseLimit": 1
   }
