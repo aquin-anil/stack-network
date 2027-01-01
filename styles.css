@@ -32,3 +32,57 @@
 
 /* Stack Network shop artwork banner */
 .store-hero-banner{display:block;position:relative;overflow:hidden;margin:0 0 28px;border:1px solid rgba(167,139,250,.32);background:#11121d;isolation:isolate}.store-hero-banner img{display:block;width:100%;height:auto;aspect-ratio:1600/620;object-fit:cover;transition:transform .65s cubic-bezier(.2,.8,.2,1)}.store-hero-banner:hover img{transform:scale(1.025)}.store-banner-cta{position:absolute;right:22px;bottom:20px;padding:12px 16px;background:var(--purple);color:#11101b;font:800 10px var(--mono);letter-spacing:.05em}.store-banner-cta b{margin-left:15px;color:#11101b}@media(max-width:600px){.store-hero-banner img{aspect-ratio:1.45;object-fit:cover;object-position:58% center}.store-banner-cta{right:10px;bottom:10px;padding:9px 11px;font-size:8px}}
+
+
+/* Store card content visibility fix: keep product details visible below artwork. */
+.store-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.store-media {
+  flex: 0 0 190px;
+  min-height: 190px;
+}
+.store-card-body {
+  display: flex !important;
+  position: relative;
+  z-index: 1;
+  flex: 1 0 auto;
+  width: 100%;
+  min-height: 220px;
+  padding: 19px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  visibility: visible !important;
+  opacity: 1 !important;
+  color: var(--ink, #f5f4fb);
+  background: var(--panel, #111320);
+}
+.store-card-body .store-category,
+.store-card-body h3,
+.store-card-body p,
+.store-card-body .store-prices,
+.store-card-body .store-buy {
+  display: block;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+.store-card-body h3 {
+  color: #f5f4fb;
+  line-height: 1.2;
+}
+.store-card-body p {
+  color: #aaa9b9;
+  line-height: 1.65;
+}
+.store-card-body .store-prices {
+  display: flex;
+  align-items: center;
+  color: #f5f4fb;
+}
+.store-card-body .store-buy {
+  display: inline-flex;
+  margin-top: auto;
+}
